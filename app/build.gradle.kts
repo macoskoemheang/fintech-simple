@@ -13,7 +13,7 @@ android {
     defaultConfig {
         applicationId = "com.example.m3showcase"
         minSdk = 24
-        targetSdk = 37
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
@@ -68,6 +68,12 @@ dependencies {
 
     // QR code generation for the Receive screen
     implementation(libs.zxing.core)
+
+    // Video editor: composition preview, GL effects and export
+    implementation(libs.androidx.media3.common)
+    implementation(libs.androidx.media3.effect)
+    implementation(libs.androidx.media3.exoplayer)
+    implementation(libs.androidx.media3.transformer)
 
     implementation(platform(libs.koin.bom))
     implementation(libs.koin.android)

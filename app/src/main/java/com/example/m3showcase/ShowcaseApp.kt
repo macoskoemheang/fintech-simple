@@ -20,6 +20,7 @@ import com.example.m3showcase.feature.loans.di.loansModule
 import com.example.m3showcase.feature.report.di.reportModule
 import com.example.m3showcase.feature.locator.di.locatorModule
 import com.example.m3showcase.feature.booking.di.bookingModule
+import com.example.m3showcase.feature.editor.di.editorModule
 
 class ShowcaseApp : Application() {
     override fun onCreate() {
@@ -44,6 +45,7 @@ class ShowcaseApp : Application() {
                 reportModule,
                 locatorModule,
                 bookingModule,
+                editorModule,
             )
         }
     }

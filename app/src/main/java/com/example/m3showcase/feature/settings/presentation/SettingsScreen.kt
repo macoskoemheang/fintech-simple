@@ -19,6 +19,7 @@ import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.Luggage
+import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.material.icons.rounded.PhoneAndroid
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.foundation.selection.selectable
@@ -73,6 +74,7 @@ fun SettingsRoute(
     onOpenTheme: () -> Unit,
     onOpenShowcase: () -> Unit,
     onOpenBooking: () -> Unit,
+    onOpenVideoEditor: () -> Unit,
     viewModel: SettingsViewModel = koinViewModel(),
 ) {
     val state by viewModel.viewState.collectAsStateWithLifecycle()
@@ -82,6 +84,7 @@ fun SettingsRoute(
                 SettingsEvent.OpenTheme -> onOpenTheme()
                 SettingsEvent.OpenShowcase -> onOpenShowcase()
                 SettingsEvent.OpenBooking -> onOpenBooking()
+                SettingsEvent.OpenVideoEditor -> onOpenVideoEditor()
             }
         }
     }
@@ -235,6 +238,14 @@ private fun SettingsContent(state: SettingsViewState.Success, onAction: (Setting
                 leadingContent = { Icon(Icons.Rounded.Luggage, null) },
                 headlineContent = { Text(stringResource(R.string.settings_booking)) },
                 supportingContent = { Text(stringResource(R.string.settings_booking_desc)) },
+                trailingContent = { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null) },
+            )
+            ListItem(
+                modifier = Modifier.clickable { onAction(SettingsViewAction.OnOpenVideoEditorClicked) },
+                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                leadingContent = { Icon(Icons.Rounded.Movie, null) },
+                headlineContent = { Text(stringResource(R.string.editor_title)) },
+                supportingContent = { Text(stringResource(R.string.settings_editor_desc)) },
                 trailingContent = { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null) },
             )
         }

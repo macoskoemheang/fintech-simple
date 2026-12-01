@@ -64,6 +64,8 @@ import com.example.m3showcase.feature.booking.presentation.hub.BookingHubRoute
 import com.example.m3showcase.feature.booking.presentation.listing.ListingDetailRoute
 import com.example.m3showcase.feature.booking.presentation.detail.BookingDetailRoute
 import com.example.m3showcase.feature.booking.presentation.inspector.McpInspectorRoute
+import com.example.m3showcase.feature.editor.presentation.editor.EditorRoute
+import com.example.m3showcase.feature.editor.presentation.projects.VideoProjectsRoute
 
 /** Tabs fade into each other instead of sliding like pushed screens. */
 private val TabTransition =
@@ -89,9 +91,9 @@ fun BankApp(isLoggedIn: Boolean, bannerState: ConnectivityBannerState) {
 
     val currentTab = TopLevelDestination.entries.firstOrNull { it.destination == backStack.lastOrNull() }
 
-    // Login and Home draw a navy hero behind the status bar, and the offline banner is
-    // a solid color, so those need light icons even in light theme.
-    val heroOnTop = backStack.lastOrNull() == Destination.Login || backStack.lastOrNull() == Destination.Home
+    // Login and Home draw a navy hero behind the status bar, the video editor is always dark,
+    // and the offline banner is a solid color, so those need light icons even in light theme.
+    val heroOnTop = backStack.lastOrNull().let { it == Destination.Login || it == Destination.Home || it is Destination.VideoEditor }
     val darkTheme = MaterialTheme.colorScheme.background.luminance() < 0.5f
     StatusBarIcons(light = darkTheme || heroOnTop || bannerState != ConnectivityBannerState.Hidden)
 
@@ -194,6 +196,7 @@ fun BankApp(isLoggedIn: Boolean, bannerState: ConnectivityBannerState) {
                                 onOpenTheme = { navigator.navigate(Destination.Theme) },
                                 onOpenShowcase = { navigator.navigate(Destination.Showcase) },
                                 onOpenBooking = { navigator.navigate(Destination.BookingHub) },
+                                onOpenVideoEditor = { navigator.navigate(Destination.VideoProjects) },
                             )
                         }
                         entry<Destination.Notifications> { NotificationsRoute(onBack = navigator::goBack) }
@@ -242,6 +245,14 @@ fun BankApp(isLoggedIn: Boolean, bannerState: ConnectivityBannerState) {
                         }
                         entry<Destination.BookingDetail> { key -> BookingDetailRoute(key.bookingId, key.isNew, onBack = navigator::goBack) }
                         entry<Destination.McpInspector> { McpInspectorRoute(onBack = navigator::goBack) }
+
+                        entry<Destination.VideoProjects> {
+                            VideoProjectsRoute(
+                                onBack = navigator::goBack,
+                                onOpenProject = { navigator.navigate(Destination.VideoEditor(it)) },
+                            )
+                        }
+                        entry<Destination.VideoEditor> { key -> EditorRoute(key.projectId, onBack = navigator::goBack) }
                     },
                 )
             }

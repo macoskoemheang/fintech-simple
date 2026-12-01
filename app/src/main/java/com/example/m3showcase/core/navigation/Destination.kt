@@ -41,4 +41,8 @@ sealed interface Destination : NavKey {
     @Serializable data class BookingListing(val listingId: String) : Destination
     @Serializable data class BookingDetail(val bookingId: String, val isNew: Boolean = false) : Destination
     @Serializable data object McpInspector : Destination
+
+    // Video editor
+    @Serializable data object VideoProjects : Destination
+    @Serializable data class VideoEditor(val projectId: String) : Destination
 }

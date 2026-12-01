@@ -64,6 +64,7 @@ class SettingsViewModel(
             is SettingsViewAction.OnHideBalanceChanged -> viewModelScope.launch { setBalanceHidden(action.hidden) }
             SettingsViewAction.OnOpenShowcaseClicked -> _events.trySend(SettingsEvent.OpenShowcase)
             SettingsViewAction.OnOpenBookingClicked -> _events.trySend(SettingsEvent.OpenBooking)
+            SettingsViewAction.OnOpenVideoEditorClicked -> _events.trySend(SettingsEvent.OpenVideoEditor)
             SettingsViewAction.OnLogoutClicked -> showLogoutDialog.value = true
             SettingsViewAction.OnLogoutDismissed -> showLogoutDialog.value = false
             SettingsViewAction.OnLogoutConfirmed -> viewModelScope.launch {
